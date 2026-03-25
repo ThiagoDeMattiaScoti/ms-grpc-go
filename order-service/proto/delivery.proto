@@ -1,0 +1,19 @@
+syntax = "proto3";
+
+package pb; // "Protocol BUffers"
+
+option go_package = "./pb";
+
+message DeliveryRequest {
+    string item = 1;
+    string endereco = 2;
+    int32 tempo_entrega_em_minutos = 3;
+}
+
+message DeliveryResponse {
+    uint32 delivery_id = 1;
+}
+
+service DeliveryService {
+    rpc CreateDelivery (DeliveryRequest) returns (DeliveryResponse);
+}
